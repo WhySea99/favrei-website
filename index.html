@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAVREI — Youth Empowerment</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <img src="favrei-logo.png" alt="FAVREI" class="logo-img"/>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">Empowering Communities Since 2020</span>
+      <h1>Building Stronger Families.<br/>Protecting Every Child.</h1>
+      <p class="hero-sub">FAVREI is committed to ending gender-based violence, empowering youth, and strengthening family values across communities in Nigeria.</p>
+      <a href="#programs" class="btn-primary">Join Our Programs</a>
+    </div>
+  </section>
+
+  <!-- MISSION STRIP -->
+  <section class="mission-strip">
+    <div class="mission-inner">
+      <div class="mission-card">
+        <h3>Child Protection</h3>
+        <p>Advocating for the safety and rights of every child in our communities.</p>
+      </div>
+      <div class="mission-card">
+        <h3>Family Empowerment</h3>
+        <p>Strengthening families through education, counselling and community support.</p>
+      </div>
+      <div class="mission-card">
+        <h3>Community Development</h3>
+        <p>Building resilient and self-sufficient communities through outreach and intervention.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="section-inner">
+      <span class="eyebrow gold">Our Programs</span>
+      <h2>Empowering the Next Generation</h2>
+      <p class="section-sub">Equipping young people with skills, knowledge and opportunities to thrive.</p>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="card-num">01</div>
+          <h4>Digital Skills Training</h4>
+          <p>Hands-on training in design, coding and digital tools for youth entering the modern workforce.</p>
+        </div>
+        <div class="program-card">
+          <div class="card-num">02</div>
+          <h4>Leadership Development</h4>
+          <p>Mentorship and leadership programmes building the next generation of community champions.</p>
+        </div>
+        <div class="program-card">
+          <div class="card-num">03</div>
+          <h4>Entrepreneurship Support</h4>
+          <p>Resources, training and networks to help young entrepreneurs launch and grow their ideas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER -->
+  <section class="volunteer" id="volunteer">
+    <div class="section-inner">
+      <span class="eyebrow">Get Involved</span>
+      <h2>Join Our Mission</h2>
+      <p class="section-sub">Volunteer your time, skills and passion to make a difference.</p>
+      <form class="volunteer-form">
+        <div class="form-row">
+          <input type="text" placeholder="Full Name" />
+          <input type="email" placeholder="Email Address" />
+        </div>
+        <div class="form-row">
+          <input type="tel" placeholder="Phone Number" />
+          <select>
+            <option value="">Area of Interest</option>
+            <option>Youth Empowerment</option>
+            <option>Child Protection</option>
+            <option>Family Counselling</option>
+            <option>General Volunteering</option>
+          </select>
+        </div>
+        <textarea placeholder="Tell us why you want to volunteer..."></textarea>
+        <button type="submit" class="btn-primary">Submit Application</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-inner contact-inner">
+      <div class="contact-info">
+        <span class="eyebrow gold">Get In Touch</span>
+        <h2>Contact FAVREI</h2>
+        <p>📧 favreing@gmail.com</p>
+        <p>📞 +234 702 528 7088</p>
+        <p>📍 Delta State, Nigeria</p>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Family Values Renaissance & Empowerment Initiative. All rights reserved.</p>
+  </footer>
+
+</body>
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  function setActive() {
+    const scrollY = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const fullHeight = document.documentElement.scrollHeight;
+
+    // If user is at the bottom of the page, activate Contact
+    if (scrollY + windowHeight >= fullHeight - 10) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const contactLink = document.querySelector('.nav-links a[href="#contact"]');
+      if (contactLink) contactLink.classList.add('active');
+      return;
+    }
+
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+</html>
